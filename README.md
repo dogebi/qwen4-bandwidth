@@ -8,13 +8,22 @@
 ## 구성
 
 ```
-index.html          본문 (13개 섹션)
+index.html          한국어 (기본)
+en/index.html       English
+zh/index.html       简体中文
+ja/index.html       日本語
 styles.css          편집 디자인 (라이트 테마, 비대칭 그리드)
-app.js              대역폭 차트 · 오프로드 계산기 · 구간 타임라인 · 프레임 갤러리
-transcript.js       YouTube 자동 자막 정리 원문 (8문단)
+app.js              대역폭 차트 · 오프로드 계산기 · 구간 타임라인 · 프레임 갤러리 (ko/en/zh/ja 사전 내장)
+transcript.js       YouTube 자동 자막 정리 원문 (8문단, 한국어 원문)
 assets/refs/        영상 핵심 그래픽 8장 (영상 화면 캡처)
-assets/frames/      1280px 프레임 6장 (00:08 / 00:45 / 05:00 / 07:10 / 10:00 / 14:20)
+assets/frames/      1280px 프레임 6장 (00:08 / 00:45 / 05:00 / 07:10 / 12:50 / 13:50)
 ```
+
+## 다국어
+
+4개 로케일은 같은 파일을 공유합니다. 각 페이지는 `<script>window.LANG='en'</script>` 만 다르게 설정하고,
+`app.js` 안의 사전(`I18N`)이 차트 행 이름·탭·구간 타임라인·프레임 캡션을 해당 언어로 렌더합니다.
+본문은 로케일별 HTML에 직접 번역되어 있고, 서로 `hreflang` alternates로 연결됩니다.
 
 ## 내용
 
