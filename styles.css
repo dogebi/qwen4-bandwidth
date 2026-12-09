@@ -322,6 +322,31 @@ td.num, th.num { font-family: var(--mono); text-align: right; padding-right: 0; 
 }
 .calc-out .k { font-size: 12px; color: var(--ink-3); }
 
+/* ---------- chapters ---------- */
+.chapters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+.chapters a {
+  display: flex;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(0,0,0,.07);
+  padding: 8px 0;
+  color: var(--ink-2);
+}
+.chapters a:hover { color: var(--accent); }
+.chapters .ts {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+  min-width: 44px;
+}
+.chapters a:hover .ts { color: var(--accent); }
+
 /* ---------- gallery ---------- */
 .gallery {
   display: grid;
@@ -347,6 +372,23 @@ td.num, th.num { font-family: var(--mono); text-align: right; padding-right: 0; 
 .big-quote span { color: var(--accent); }
 
 .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+/* ---------- script transcript ---------- */
+details.script {
+  border: 1px solid var(--rule);
+  padding: 16px 20px;
+  background: var(--paper-2);
+  margin-top: 18px;
+}
+details.script summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+details.script[open] summary { margin-bottom: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+#scriptBody p { font-size: 14.5px; line-height: 1.85; color: var(--ink-2); }
 
 footer {
   border-top: 1px solid var(--ink);

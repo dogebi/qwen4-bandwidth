@@ -19,7 +19,7 @@ const MAX = 3300;
 const chart = document.getElementById('bwChart');
 
 function renderBars(group) {
-  const rows = BW.filter(d => group === 'all' || d.group === group);
+  const rows = BW.filter(d => group === 'all' ? d.group !== 'server' : d.group === group);
   const maxV = Math.max(...rows.map(r => r.v));
   chart.innerHTML = rows.map(d => {
     const w = (d.v / maxV) * 100;
@@ -73,6 +73,49 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-15% 0px -70% 0px' });
 secs.forEach(s => obs.observe(s));
+
+/* ---------- 구간 타임라인 ---------- */
+const CHAPTERS = [
+  ['00:03', '인트로 · RTX 스파크 개봉'],
+  ['00:17', 'Qwen4 실기기 시연'],
+  ['00:31', 'MoE 구조 35B → 3B'],
+  ['00:49', 'Artificial Analysis 지능'],
+  ['01:25', 'DeepSWE 코딩 점수'],
+  ['02:09', '메모리 대역폭으로 화제 전환'],
+  ['02:25', '디코드 원리'],
+  ['03:00', '33GB의 정체 (N-gram 참조표)'],
+  ['03:50', '토큰당 읽는 양 2.2GB'],
+  ['03:55', 'Dense 27B 비교'],
+  ['04:43', '실측 13 tok/s'],
+  ['05:11', '커뮤니티 실측 (스튜디오 · 스파크)'],
+  ['05:59', 'MTP'],
+  ['06:31', '대역폭 지도'],
+  ['07:56', 'VRAM 함정 · PCIe'],
+  ['08:21', '80/20 오프로드 계산'],
+  ['09:09', 'DIMM 4개 · 9900X'],
+  ['09:44', '통합 메모리 구조'],
+  ['10:43', '스마트폰 · 퀄컴 HBC'],
+  ['11:04', 'HBC 0.33 pJ/bit'],
+  ['11:25', '스로틀링 경고'],
+  ['12:00', 'MLX vs GGUF'],
+  ['13:22', '프리필 vs 디코드'],
+  ['14:23', '구매 체크리스트']
+];
+
+const chEl = document.getElementById('chapterList');
+if (chEl) {
+  chEl.innerHTML = CHAPTERS.map(([t, label]) => {
+    const [m, s] = t.split(':').map(Number);
+    const sec = m * 60 + s;
+    return `<a href="https://youtu.be/bcksryORmow?t=${sec}" target="_blank" rel="noopener"><span class="ts">${t}</span><span>${label}</span></a>`;
+  }).join('');
+}
+
+/* ---------- 전체 스크립트 ---------- */
+const scriptBody = document.getElementById('scriptBody');
+if (scriptBody && window.TRANSCRIPT) {
+  scriptBody.innerHTML = window.TRANSCRIPT.map(p => `<p>${p}</p>`).join('');
+}
 
 /* ---------- 영상 프레임 갤러리 ---------- */
 const FRAMES = [
